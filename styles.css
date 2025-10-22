@@ -1,0 +1,222 @@
+:root {
+  --field-gap: 1.5rem;
+
+  --cell-size: 3rem;
+  --cell-border-size: max(calc(var(--cell-size) / 16), 1.5px);
+  --cell-background-color: oklch(20% 0 0);
+  --cell-border-color: oklch(30% 0 0);
+
+  --hand-color: oklch(94.75% 0.1916 119.15);
+  
+  /* Animation durations */
+  --hand-transition-fast: 100ms;
+  --hand-transition-medium: 200ms;
+  --hand-transition-slow: 350ms;
+  
+  /* Date display */
+  --date-font-size: 1rem;
+  
+  /* Hover effects */
+  --hover-scale: 1.05;
+  --hover-transition-duration: 0.2s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: oklch(0% 0 0);
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Loading spinner styles */
+.loading {
+  text-align: center;
+  color: var(--hand-color);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--cell-border-color);
+  border-top: 5px solid var(--hand-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Hide loading spinner when clock is loaded */
+.clock-loaded .loading {
+  display: none;
+}
+
+.clock {
+  display: flex;
+  gap: var(--field-gap);
+}
+
+.clock > .pair {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.digit {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 0.125rem;
+  
+  /* Hover effect for digits */
+  transition: transform var(--hover-transition-duration) ease-in-out;
+  transform-origin: center;
+}
+
+.digit:hover {
+  transform: scale(var(--hover-scale));
+}
+
+.cell {
+  height: var(--cell-size);
+  width: var(--cell-size);
+  position: relative;
+  background-color: var(--cell-background-color);
+  border: var(--cell-border-size) solid var(--cell-border-color);
+  border-radius: 1000px;
+  
+  /* Hover effect for cells */
+  transition: all var(--hover-transition-duration) ease-in-out;
+  transform-origin: center;
+}
+
+.cell:hover {
+  transform: scale(1.1);
+  border-color: oklch(50% 0.2 120);
+  box-shadow: 0 0 10px oklch(50% 0.2 120);
+  z-index: 10;
+}
+
+.cell > .hand {
+  width: 50%;
+  height: var(--cell-border-size);
+  background-color: var(--hand-color);
+  position: absolute;
+  transform-origin: center left;
+  top: 50%;
+  left: 50%;
+  translate: 0% -50%;
+  rotate: 135deg;
+}
+
+.cell > .hand.fast {
+  transition: rotate var(--hand-transition-fast) ease-out;
+}
+
+.cell > .hand.medium {
+  transition: rotate var(--hand-transition-medium) ease-out;
+}
+
+.cell > .hand.slow {
+  transition: rotate var(--hand-transition-slow) ease-out;
+}
+
+.cell > .dot {
+  width: var(--cell-border-size);
+  height: var(--cell-border-size);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background-color: var(--hand-color);
+  border-radius: 1000px;
+}
+
+/* Date display styles */
+#date-display {
+  color: var(--hand-color);
+  font-size: var(--date-font-size);
+  margin-top: 2rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* Format indicator styles */
+#format-indicator {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  z-index: 1000;
+  font-size: 14px;
+  backdrop-filter: blur(4px);
+}
+
+/* Particle container */
+#particle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@media (max-width: 1440px) {
+  :root {
+    --cell-size: 2rem;
+    --date-font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --field-gap: 0.75rem;
+    --cell-size: 1.5rem;
+    --date-font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --field-gap: 0.35rem;
+    --cell-size: 1rem;
+    --date-font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --cell-size: 0.75rem;
+    --date-font-size: 0.6rem;
+  }
+  
+  #date-display {
+    margin-top: 1rem;
+  }
+}
